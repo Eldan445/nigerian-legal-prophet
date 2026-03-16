@@ -3,9 +3,14 @@ import os
 from langchain_huggingface import HuggingFaceEndpoint, HuggingFaceEmbeddings, ChatHuggingFace
 from langchain_community.vectorstores import Chroma
 from langchain_classic.chains import RetrievalQA
+import streamlit as st
 
-# SECURITY: Use os.getenv in production!
-os.environ["HUGGINGFACEHUB_API_TOKEN"] = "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"
+token = os.getenv("HUGGINGFACEHUB_API_TOKEN") or st.secrets.get("HUGGINGFACEHUB_API_TOKEN")
+
+if not token:
+    st.error("Hugging Face Token not found! Add it to Streamlit Secrets.")
+else:
+    os.environ["HUGGINGFACEHUB_API_TOKEN"] = token
 
 def initialize_brain():
     # A. Access the Memory (Temporal Lobe)
