@@ -1,0 +1,12 @@
+# Python stuff
+__pycache__/
+*.py[cod]
+.venv/
+env/
+
+# Project Specifics
+legal_brain_db/
+.env
+
+# Streamlit secrets (if you use local ones)
+.streamlit/secrets.toml
